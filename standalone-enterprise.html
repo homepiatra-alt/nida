@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-title="ent.meta.title">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نداء للشركات — منصة مكالمات صوت وفيديو لشركات الاتصالات</title>
+  <meta name="description" content="منصة نداء: اتصالات صوتية ومرئية قابلة للتخصيص الكامل (White-label) لشركات الاتصالات والمؤسسات، مع تكامل SIP/IMS والفوترة والتحقق من الهوية.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>/* نداء — الأنماط الأساسية المشتركة */
+:root {
+  --bg: #070b14;
+  --bg2: #0b1220;
+  --surface: #111a2e;
+  --surface2: #17223b;
+  --surface3: #1e2b49;
+  --border: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.14);
+  --text: #eaf0fb;
+  --muted: #9aa8c4;
+  --dim: #6b7a99;
+  --brand: #1fc98e;
+  --brand-dark: #12a873;
+  --brand2: #0ea5e9;
+  --gold: #f5b301;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --ok: #22c55e;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --font: "Segoe UI", "Noto Sans Arabic", "Noto Kufi Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  --focus: 0 0 0 3px rgba(31, 201, 142, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.container {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============ الأزرار ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.78em 1.45em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: transform 0.18s, filter 0.18s, background 0.18s, border-color 0.18s;
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #2be0a3, var(--brand-dark));
+  color: #03241a;
+  box-shadow: 0 12px 34px rgba(31, 201, 142, 0.28);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.btn.gold {
+  background: linear-gradient(135deg, #ffd24a, var(--gold));
+  color: #2a1c00;
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  color: #fff;
+}
+
+.btn.big {
+  padding: 1em 2em;
+  font-size: 1.08rem;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(31, 201, 142, 0.12);
+  color: #6ff0c4;
+  border: 1px solid rgba(31, 201, 142, 0.28);
+}
+
+.pill.gold {
+  background: rgba(245, 179, 1, 0.12);
+  color: #ffd766;
+  border-color: rgba(245, 179, 1, 0.3);
+}
+
+.pill.blue {
+  background: rgba(14, 165, 233, 0.12);
+  color: #7dd3fc;
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+/* ============ الحقول ============ */
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.field > span {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: var(--focus);
+}
+
+.field select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.7rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.check input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--brand);
+  flex: none;
+}
+
+.check small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ============ الشعار ============ */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.brand .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2be0a3, #0ea5e9);
+  display: grid;
+  place-items: center;
+  color: #03241a;
+  box-shadow: 0 8px 22px rgba(31, 201, 142, 0.35);
+}
+
+.brand .logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.brand small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ============ شريط التنقل ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(7, 11, 20, 0.72);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 70px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lang-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border2);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lang-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border2);
+  place-items: center;
+}
+
+.nav-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ============ التذييل ============ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer h4 {
+  color: var(--text);
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer a:hover {
+  color: var(--text);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ============ استجابة ============ */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-links.open {
+    display: flex;
+    position: absolute;
+    top: 70px;
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1rem 1rem;
+  }
+  .nav-links.open a {
+    padding: 0.8rem 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-toggle {
+    display: grid;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+  <style>/* نداء — صفحة الهبوط وصفحة الشركات */
+.hero {
+  position: relative;
+  padding: 5.5rem 0 4rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto -10%;
+  height: 120%;
+  background:
+    radial-gradient(40% 50% at 20% 30%, rgba(31, 201, 142, 0.18), transparent 70%),
+    radial-gradient(35% 45% at 80% 20%, rgba(14, 165, 233, 0.16), transparent 70%),
+    radial-gradient(30% 40% at 60% 80%, rgba(245, 179, 1, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+  line-height: 1.18;
+  margin: 1.1rem 0 1rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 .grad {
+  background: linear-gradient(120deg, #5ff5c6, #38bdf8 60%, #ffd766);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p.lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 56ch;
+  margin: 0 0 1.8rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trust svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brand);
+}
+
+/* ===== نافذة المكالمة التوضيحية ===== */
+.mock {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #0e1628, #0a111f);
+  border: 1px solid var(--border2);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  overflow: hidden;
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.mock-bar .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2a3654;
+}
+
+.mock-bar .title {
+  margin-inline-start: 0.6rem;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mock-bar .lock {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #6ff0c4;
+  font-weight: 700;
+}
+
+.mock-bar .lock svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mock-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+
+.mock-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mock-tile.t1 { background: linear-gradient(135deg, #1b4d6e, #12304a); }
+.mock-tile.t2 { background: linear-gradient(135deg, #3d2a6b, #231a44); }
+.mock-tile.t3 { background: linear-gradient(135deg, #14532d, #0c3320); }
+.mock-tile.t4 { background: linear-gradient(135deg, #6b3a1b, #40220f); }
+
+.mock-tile.speaking {
+  box-shadow: 0 0 0 3px var(--brand);
+}
+
+.mock-tile .avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.mock-tile .n {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.mock-tile .wave {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.mock-tile .wave i {
+  width: 3px;
+  background: var(--brand);
+  border-radius: 2px;
+  animation: wave 1s ease-in-out infinite;
+}
+.mock-tile .wave i:nth-child(1) { height: 40%; animation-delay: 0s; }
+.mock-tile .wave i:nth-child(2) { height: 100%; animation-delay: 0.15s; }
+.mock-tile .wave i:nth-child(3) { height: 60%; animation-delay: 0.3s; }
+.mock-tile .wave i:nth-child(4) { height: 80%; animation-delay: 0.45s; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.mock-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px 16px;
+}
+
+.mock-controls span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.mock-controls span svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mock-controls span.on {
+  background: rgba(31, 201, 142, 0.22);
+  color: #6ff0c4;
+}
+
+.mock-controls span.end {
+  background: var(--danger);
+  color: #fff;
+}
+
+.float-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(17, 26, 46, 0.92);
+  border: 1px solid var(--border2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.float-badge svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brand);
+}
+
+.float-badge.b1 {
+  top: -18px;
+  inset-inline-end: -14px;
+}
+
+.float-badge.b2 {
+  bottom: -18px;
+  inset-inline-start: -14px;
+}
+
+.float-badge.b2 svg {
+  color: var(--gold);
+}
+
+/* ===== الانضمام السريع ===== */
+.joinbar {
+  margin-top: 2.6rem;
+  display: flex;
+  gap: 0.7rem;
+  max-width: 560px;
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border2);
+}
+
+.joinbar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0.7rem 1.1rem;
+  outline: none;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  direction: ltr;
+  text-align: start;
+}
+
+.joinbar .msg {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: #fca5a5;
+  padding: 0 1rem 0.4rem;
+}
+
+.joinbar-wrap {
+  margin-top: 2.4rem;
+}
+
+.joinbar-wrap .or {
+  color: var(--dim);
+  font-size: 0.85rem;
+  margin: 0.9rem 0 0.6rem 1.1rem;
+  font-weight: 600;
+}
+
+/* ===== الأقسام ===== */
+.section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.section.alt {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  margin: 0.8rem 0 0.7rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.section-head p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(31, 201, 142, 0.35);
+  background: linear-gradient(180deg, rgba(31, 201, 142, 0.07), rgba(255, 255, 255, 0.02));
+}
+
+.card .ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(31, 201, 142, 0.2), rgba(14, 165, 233, 0.18));
+  color: #6ff0c4;
+  margin-bottom: 1rem;
+}
+
+.card .ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding: 1.7rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.step .num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #2be0a3, var(--brand2));
+  color: #03241a;
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  margin: 0 0 0.4rem;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== الشبكات ===== */
+.net-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.net-card {
+  display: flex;
+  gap: 1.1rem;
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.net-card .ico {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 165, 233, 0.14);
+  color: #7dd3fc;
+}
+
+.net-card .ico svg {
+  width: 26px;
+  height: 26px;
+}
+
+.net-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.net-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.diagram {
+  margin-top: 2rem;
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(31, 201, 142, 0.06));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.diagram .node {
+  flex: 1;
+  min-width: 130px;
+  text-align: center;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(7, 11, 20, 0.6);
+  border: 1px solid var(--border2);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.diagram .node small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+.diagram .arrow {
+  color: var(--brand);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+html[dir="rtl"] .diagram .arrow {
+  transform: scaleX(-1);
+}
+
+/* ===== الأمان ===== */
+.security {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.security ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.security li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.security li svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--brand);
+  margin-top: 0.2rem;
+}
+
+.security-visual {
+  position: relative;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(60% 60% at 50% 40%, rgba(31, 201, 142, 0.16), rgba(17, 26, 46, 0.6));
+  border: 1px solid var(--border2);
+  text-align: center;
+}
+
+.security-visual .shield {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #2be0a3, #0ea5e9);
+  color: #03241a;
+  box-shadow: 0 20px 50px rgba(31, 201, 142, 0.35);
+}
+
+.security-visual .shield svg {
+  width: 52px;
+  height: 52px;
+}
+
+.security-visual .keys {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.security-visual .keys span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  color: #a7f3d0;
+  direction: ltr;
+}
+
+/* ===== شريط الشركات ===== */
+.cta-band {
+  margin: 0 auto;
+  padding: 2.6rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(245, 179, 1, 0.16), transparent 60%),
+    linear-gradient(135deg, #101b33, #0b1322);
+  border: 1px solid rgba(245, 179, 1, 0.25);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.cta-band h2 {
+  margin: 0.8rem 0 0.6rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.3;
+}
+
+.cta-band p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+.cta-band ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.cta-band li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cta-band li svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  flex: none;
+}
+
+/* ===== الأسئلة الشائعة ===== */
+.faq {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: 1.1rem 1.3rem;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.3rem 1.2rem;
+  color: var(--muted);
+}
+
+/* ===== استجابة ===== */
+@media (max-width: 980px) {
+  .hero-grid,
+  .security,
+  .cta-band {
+    grid-template-columns: 1fr;
+  }
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 3rem;
+  }
+  .float-badge.b1 {
+    inset-inline-end: 8px;
+  }
+  .float-badge.b2 {
+    inset-inline-start: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .features,
+  .net-grid {
+    grid-template-columns: 1fr;
+  }
+  .joinbar {
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  .joinbar .btn {
+    width: 100%;
+  }
+  .section {
+    padding: 3.5rem 0;
+  }
+  .cta-band {
+    padding: 1.8rem;
+  }
+  .diagram .arrow {
+    display: none;
+  }
+}
+
+/* ===== صفحة الشركات ===== */
+.ent-hero {
+  padding: 5rem 0 3rem;
+}
+
+.ent-hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  line-height: 1.2;
+  margin: 1rem 0;
+  font-weight: 900;
+}
+
+.ent-hero p.lead {
+  color: var(--muted);
+  font-size: 1.12rem;
+  max-width: 62ch;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.4rem;
+}
+
+.kpi {
+  padding: 1.3rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.kpi b {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 900;
+  background: linear-gradient(120deg, #5ff5c6, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kpi span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.kpi small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.72rem;
+  margin-top: 0.3rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.list-check {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list-check li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.list-check svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+  margin-top: 0.25rem;
+}
+
+.arch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.arch .box {
+  padding: 1.3rem;
+  border-radius: 18px;
+  border: 1px solid var(--border2);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.arch .box.core {
+  border-color: rgba(31, 201, 142, 0.45);
+  background: linear-gradient(180deg, rgba(31, 201, 142, 0.12), rgba(31, 201, 142, 0.03));
+}
+
+.arch .box h4 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.arch .box ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.price {
+  padding: 1.7rem;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.price.featured {
+  border-color: rgba(245, 179, 1, 0.45);
+  background: linear-gradient(180deg, rgba(245, 179, 1, 0.09), rgba(255, 255, 255, 0.02));
+}
+
+.price h3 {
+  margin: 0;
+}
+
+.price .val {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ffd766;
+}
+
+.price p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.timeline .item {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.2rem;
+  padding: 1.3rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.timeline .phase {
+  font-weight: 900;
+  color: #6ff0c4;
+}
+
+.timeline h4 {
+  margin: 0 0 0.3rem;
+}
+
+.timeline p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.lead-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  padding: 2rem;
+  border-radius: 24px;
+  border: 1px solid var(--border2);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lead-form .full {
+  grid-column: 1 / -1;
+}
+
+.lead-form .status {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.lead-form .status.ok {
+  color: #6ff0c4;
+}
+
+.lead-form .status.err {
+  color: #fca5a5;
+}
+
+@media (max-width: 980px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .two-col,
+  .arch,
+  .pricing {
+    grid-template-columns: 1fr;
+  }
+  .timeline .item {
+    grid-template-columns: 1fr;
+  }
+  .lead-form {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="logo" data-icon="logo"></span>
+        <span data-i18n="brand.name">نداء</span>
+        <small data-i18n="ent.brand.tag">Business</small>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#why" data-i18n="ent.nav.why"></a>
+        <a href="#capabilities" data-i18n="ent.nav.cap"></a>
+        <a href="#architecture" data-i18n="ent.nav.arch"></a>
+        <a href="#commercial" data-i18n="ent.nav.com"></a>
+        <a href="#compliance" data-i18n="ent.nav.comp"></a>
+        <a href="#roadmap" data-i18n="ent.nav.road"></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button">English</button>
+        <a href="#contact" class="btn gold" data-i18n="ent.nav.demo"></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" data-icon="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ent-hero">
+      <div class="container">
+        <span class="pill gold"><span data-icon="building"></span><span data-i18n="ent.pill"></span></span>
+        <h1><span data-i18n="ent.h1a"></span> <span class="grad" style="background:linear-gradient(120deg,#ffd766,#f5b301);-webkit-background-clip:text;background-clip:text;color:transparent" data-i18n="ent.h1b"></span></h1>
+        <p class="lead" data-i18n="ent.lead"></p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn gold big"><span data-icon="send"></span><span data-i18n="ent.cta1"></span></a>
+          <a href="/call" class="btn ghost big"><span data-icon="cam"></span><span data-i18n="ent.cta2"></span></a>
+          <a href="/" class="btn ghost big" data-i18n="ent.cta3"></a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b data-i18n="ent.k1v"></b><span data-i18n="ent.k1l"></span><small data-i18n="ent.k1s"></small></div>
+          <div class="kpi"><b data-i18n="ent.k2v"></b><span data-i18n="ent.k2l"></span><small data-i18n="ent.k2s"></small></div>
+          <div class="kpi"><b data-i18n="ent.k3v"></b><span data-i18n="ent.k3l"></span><small data-i18n="ent.k3s"></small></div>
+          <div class="kpi"><b data-i18n="ent.k4v"></b><span data-i18n="ent.k4l"></span><small data-i18n="ent.k4s"></small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="why">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill blue" data-i18n="ent.why.pill"></span>
+          <h2 data-i18n="ent.why.title"></h2>
+          <p data-i18n="ent.why.sub"></p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3 data-i18n="ent.why.1t"></h3>
+            <p data-i18n="ent.why.1d"></p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="ent.why.2t"></h3>
+            <p data-i18n="ent.why.2d"></p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="ent.why.3t"></h3>
+            <p data-i18n="ent.why.3d"></p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="ent.why.4t"></h3>
+            <p data-i18n="ent.why.4d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill" data-i18n="ent.cap.pill"></span>
+          <h2 data-i18n="ent.cap.title"></h2>
+          <p data-i18n="ent.cap.sub"></p>
+        </div>
+        <div class="features">
+          <article class="card"><div class="ico" data-icon="spark"></div><h3 data-i18n="ent.c1t"></h3><p data-i18n="ent.c1d"></p></article>
+          <article class="card"><div class="ico" data-icon="phone"></div><h3 data-i18n="ent.c2t"></h3><p data-i18n="ent.c2d"></p></article>
+          <article class="card"><div class="ico" data-icon="lock"></div><h3 data-i18n="ent.c3t"></h3><p data-i18n="ent.c3d"></p></article>
+          <article class="card"><div class="ico" data-icon="signal"></div><h3 data-i18n="ent.c4t"></h3><p data-i18n="ent.c4d"></p></article>
+          <article class="card"><div class="ico" data-icon="server"></div><h3 data-i18n="ent.c5t"></h3><p data-i18n="ent.c5d"></p></article>
+          <article class="card"><div class="ico" data-icon="user"></div><h3 data-i18n="ent.c6t"></h3><p data-i18n="ent.c6d"></p></article>
+          <article class="card"><div class="ico" data-icon="record"></div><h3 data-i18n="ent.c7t"></h3><p data-i18n="ent.c7d"></p></article>
+          <article class="card"><div class="ico" data-icon="captions"></div><h3 data-i18n="ent.c8t"></h3><p data-i18n="ent.c8d"></p></article>
+          <article class="card"><div class="ico" data-icon="shield"></div><h3 data-i18n="ent.c9t"></h3><p data-i18n="ent.c9d"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill blue" data-i18n="ent.arch.pill"></span>
+          <h2 data-i18n="ent.arch.title"></h2>
+          <p data-i18n="ent.arch.sub"></p>
+        </div>
+        <div class="arch">
+          <div class="box">
+            <h4 data-i18n="ent.arch.a.t"></h4>
+            <ul>
+              <li data-i18n="ent.arch.a1"></li>
+              <li data-i18n="ent.arch.a2"></li>
+              <li data-i18n="ent.arch.a3"></li>
+              <li data-i18n="ent.arch.a4"></li>
+            </ul>
+          </div>
+          <div class="box core">
+            <h4 data-i18n="ent.arch.b.t"></h4>
+            <ul>
+              <li data-i18n="ent.arch.b1"></li>
+              <li data-i18n="ent.arch.b2"></li>
+              <li data-i18n="ent.arch.b3"></li>
+              <li data-i18n="ent.arch.b4"></li>
+              <li data-i18n="ent.arch.b5"></li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4 data-i18n="ent.arch.c.t"></h4>
+            <ul>
+              <li data-i18n="ent.arch.c1"></li>
+              <li data-i18n="ent.arch.c2"></li>
+              <li data-i18n="ent.arch.c3"></li>
+              <li data-i18n="ent.arch.c4"></li>
+              <li data-i18n="ent.arch.c5"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commercial">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill gold" data-i18n="ent.com.pill"></span>
+          <h2 data-i18n="ent.com.title"></h2>
+          <p data-i18n="ent.com.sub"></p>
+        </div>
+        <div class="pricing">
+          <div class="price">
+            <h3 data-i18n="ent.p1t"></h3>
+            <div class="val" data-i18n="ent.p1v"></div>
+            <p data-i18n="ent.p1d"></p>
+          </div>
+          <div class="price featured">
+            <h3 data-i18n="ent.p2t"></h3>
+            <div class="val" data-i18n="ent.p2v"></div>
+            <p data-i18n="ent.p2d"></p>
+          </div>
+          <div class="price">
+            <h3 data-i18n="ent.p3t"></h3>
+            <div class="val" data-i18n="ent.p3v"></div>
+            <p data-i18n="ent.p3d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="compliance">
+      <div class="container security">
+        <div>
+          <span class="pill" data-i18n="ent.comp.pill"></span>
+          <h2 style="font-size:clamp(1.8rem,3.2vw,2.5rem);margin:.8rem 0 .6rem;line-height:1.25" data-i18n="ent.comp.title"></h2>
+          <p style="color:var(--muted);margin:0" data-i18n="ent.comp.sub"></p>
+          <ul class="list-check" style="margin-top:1.4rem">
+            <li><span data-icon="check"></span><span data-i18n="ent.comp.1"></span></li>
+            <li><span data-icon="check"></span><span data-i18n="ent.comp.2"></span></li>
+            <li><span data-icon="check"></span><span data-i18n="ent.comp.3"></span></li>
+            <li><span data-icon="check"></span><span data-i18n="ent.comp.4"></span></li>
+            <li><span data-icon="check"></span><span data-i18n="ent.comp.5"></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-i18n="ent.dep.title"></h3>
+          <ul class="list-check" style="margin-top:1rem">
+            <li><span data-icon="server"></span><span data-i18n="ent.dep.1"></span></li>
+            <li><span data-icon="building"></span><span data-i18n="ent.dep.2"></span></li>
+            <li><span data-icon="globe"></span><span data-i18n="ent.dep.3"></span></li>
+          </ul>
+          <p class="hint" data-i18n="ent.dep.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill blue" data-i18n="ent.road.pill"></span>
+          <h2 data-i18n="ent.road.title"></h2>
+        </div>
+        <div class="timeline">
+          <div class="item"><div class="phase" data-i18n="ent.r1p"></div><div><h4 data-i18n="ent.r1t"></h4><p data-i18n="ent.r1d"></p></div></div>
+          <div class="item"><div class="phase" data-i18n="ent.r2p"></div><div><h4 data-i18n="ent.r2t"></h4><p data-i18n="ent.r2d"></p></div></div>
+          <div class="item"><div class="phase" data-i18n="ent.r3p"></div><div><h4 data-i18n="ent.r3t"></h4><p data-i18n="ent.r3d"></p></div></div>
+          <div class="item"><div class="phase" data-i18n="ent.r4p"></div><div><h4 data-i18n="ent.r4t"></h4><p data-i18n="ent.r4d"></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill gold" data-i18n="ent.contact.pill"></span>
+          <h2 data-i18n="ent.contact.title"></h2>
+          <p data-i18n="ent.contact.sub"></p>
+        </div>
+        <form class="lead-form" id="leadForm" novalidate>
+          <label class="field"><span data-i18n="ent.form.name"></span><input name="name" required maxlength="80" data-i18n-ph="ent.form.name.ph"></label>
+          <label class="field"><span data-i18n="ent.form.company"></span><input name="company" required maxlength="120" data-i18n-ph="ent.form.company.ph"></label>
+          <label class="field"><span data-i18n="ent.form.email"></span><input name="email" type="email" required maxlength="120" dir="ltr" data-i18n-ph="ent.form.email.ph"></label>
+          <label class="field"><span data-i18n="ent.form.phone"></span><input name="phone" type="tel" maxlength="30" dir="ltr" data-i18n-ph="ent.form.phone.ph"></label>
+          <label class="field full"><span data-i18n="ent.form.size"></span>
+            <select name="size">
+              <option value="lt100k" data-i18n="ent.form.s1"></option>
+              <option value="100k-1m" data-i18n="ent.form.s2"></option>
+              <option value="1m-5m" data-i18n="ent.form.s3"></option>
+              <option value="gt5m" data-i18n="ent.form.s4"></option>
+            </select>
+          </label>
+          <label class="field full"><span data-i18n="ent.form.msg"></span><textarea name="message" rows="4" maxlength="1500" data-i18n-ph="ent.form.msg.ph"></textarea></label>
+          <div class="status" id="leadStatus" role="status"></div>
+          <div class="full"><button class="btn gold big" type="submit" id="leadSubmit"><span data-icon="send"></span><span data-i18n="ent.form.submit"></span></button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0">
+        <span data-i18n="footer.copy"></span>
+        <span><a href="/" data-i18n="ent.back"></a> · <a href="/legal#privacy" data-i18n="footer.privacy"></a> · <a href="/legal#terms" data-i18n="footer.terms"></a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/enterprise.js"></script>
+</body>
+</html>

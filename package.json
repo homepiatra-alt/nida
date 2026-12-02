@@ -1,0 +1,22 @@
+{
+  "name": "nidaa",
+  "version": "1.0.0",
+  "description": "نداء (Nidaa) — منصة مكالمات صوت وفيديو مجانية عبر المتصفح تعمل على الإنترنت والشبكات المحلية (WebRTC)",
+  "type": "module",
+  "main": "src/server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "node --watch src/server/index.js",
+    "test": "node --test tests/signaling.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "cert": "bash deploy/gen-cert.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "UNLICENSED"
+}
